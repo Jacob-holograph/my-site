@@ -88,7 +88,7 @@ function convert(route, file) {
       let value = node.html().trim();
       if (node.is('img')) {
         value = $.html(node);
-        node.removeAttr('src alt title');
+        node.removeAttr('alt title');
       } else if (node.is('a')) {
         value = $.html(node.clone().removeAttr('class id'));
         node.empty().removeAttr('href');

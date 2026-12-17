@@ -23,6 +23,11 @@ async function render(block) {
         slot.remove();
         return;
       }
+      // Edge Delivery can replace imported repository image URLs with about:error.
+      if (img.getAttribute('src') === 'about:error' && slot.hasAttribute('src')) {
+        slot.alt = img.alt;
+        return;
+      }
       img.className = slot.className;
       img.loading = slot.loading;
       slot.replaceWith(img.closest('picture') || img);
