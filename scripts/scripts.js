@@ -148,6 +148,11 @@ function decorateButtons(main) {
  */
 // eslint-disable-next-line import/prefer-default-export
 export function decorateMain(main) {
+  if (main.querySelector('.danone')) {
+    decorateSections(main);
+    decorateBlocks(main);
+    return;
+  }
   decorateIcons(main);
   buildAutoBlocks(main);
   decorateSections(main);
@@ -209,6 +214,21 @@ function loadDelayed() {
 }
 
 async function loadPage() {
+  const branded = document.querySelector('main .danone');
+  if (branded) {
+    const main = branded.closest('main');
+    document.documentElement.lang = 'en-GB';
+    decorateMain(main);
+    await Promise.all([
+      loadCSS('/assets/danone/base.css'),
+      loadCSS('/assets/danone/theme.css'),
+      loadSections(main),
+    ]);
+    document.querySelector('link[href="/styles/styles.css"]')?.remove();
+    document.body.classList.add('appear');
+    document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+    return;
+  }
   await loadEager(document);
   await loadLazy(document);
   loadDelayed();
