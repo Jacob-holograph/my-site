@@ -33,6 +33,7 @@ function disclosures(block) {
     if (!panel) return;
     const show = (open) => {
       button.setAttribute('aria-expanded', open);
+      button.closest('.cmp-accordion__item')?.toggleAttribute('data-cmp-expanded', open);
       button.classList.toggle('cmp-accordion__button--expanded', open);
       panel.classList.toggle('cmp-accordion__panel--hidden', !open);
       panel.classList.toggle('cmp-accordion__panel--expanded', open);
