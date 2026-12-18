@@ -64,7 +64,7 @@
   }
   .danone .cmp_navigation li:is(:hover, :focus-within) > .subnav { display: block; }
   .danone .subnav ul { padding-left: 0; }
-  .danone .subnav li:first-child { display: none; }
+  .danone .subnav > li:first-child { margin-bottom: 1.15rem; }
 
   .danone .subnav a {
     display: block;
