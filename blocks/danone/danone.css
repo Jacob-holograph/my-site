@@ -2,6 +2,11 @@
 .danone [hidden] { display: none !important; }
 .danone main { display: flow-root; }
 .danone .page-content.container:has(.breadcrumb) { padding-top: 0; }
+
+.articlepage .danone .teaser__type--content-medium .cmp-teaser__title + .cmp-teaser__description {
+  margin-top: 1.5rem;
+}
+
 .danone .menu-toggle { display: none; }
 .danone .campaign { text-align: center; padding: 6rem 1rem; }
 .danone .cmp-product-header__image img { cursor: zoom-in; }
