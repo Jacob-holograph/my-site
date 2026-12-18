@@ -66,7 +66,6 @@
   .danone .cmp_navigation li:is(:hover, :focus-within) > .subnav { display: block; }
   .danone .subnav ul { padding-left: 0; }
   .danone .subnav > li:first-child { margin-bottom: 1.15rem; }
-  .danone .subnav > li:nth-child(2) { display: none; }
 
   .danone .subnav a {
     display: block;
@@ -79,6 +78,9 @@
   }
   .danone .subnav a:hover { text-decoration: underline; }
   .danone .subnav > li:first-child > a { font-weight: 700; }
+  .danone .subnav > li:nth-child(2) > a { display: none; }
+  .danone .subnav > li:nth-child(2) > ul { display: block; }
+  .danone .subnav > li:nth-child(2) > ul > li { display: block; }
 }
 
 .danone .coupon-frame {
