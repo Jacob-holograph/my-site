@@ -54,17 +54,19 @@
     display: none;
     position: absolute;
     top: 100%;
-    left: 0;
+    left: 50%;
     width: 100vw;
     min-height: 15rem;
     background: white;
     box-shadow: none;
     padding: 2.5rem max(2rem, calc((100vw - 90rem) / 2));
     z-index: 10;
+    transform: translateX(-50%);
   }
   .danone .cmp_navigation li:is(:hover, :focus-within) > .subnav { display: block; }
   .danone .subnav ul { padding-left: 0; }
   .danone .subnav > li:first-child { margin-bottom: 1.15rem; }
+  .danone .subnav > li:nth-child(2) { display: none; }
 
   .danone .subnav a {
     display: block;
@@ -76,6 +78,7 @@
     line-height: 1.3;
   }
   .danone .subnav a:hover { text-decoration: underline; }
+  .danone .subnav > li:first-child > a { font-weight: 700; }
 }
 
 .danone .coupon-frame {
