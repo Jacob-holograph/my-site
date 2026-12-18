@@ -48,27 +48,31 @@
 
 
 @media (width >= 1200px) {
-  .danone .cmp_navigation > ul > li { position: relative; }
+  .danone .cmp_navigation > ul > li { position: static; }
 
   .danone .subnav {
     display: none;
     position: absolute;
     top: 100%;
     left: 0;
-    width: 21rem;
+    width: 100vw;
+    min-height: 15rem;
     background: white;
-    box-shadow: 0 8px 24px #00205b24;
-    padding: 1rem;
+    box-shadow: none;
+    padding: 2.5rem max(2rem, calc((100vw - 90rem) / 2));
     z-index: 10;
   }
   .danone .cmp_navigation li:is(:hover, :focus-within) > .subnav { display: block; }
-  .danone .subnav ul { padding-left: 1rem; }
+  .danone .subnav ul { padding-left: 0; }
   .danone .subnav li:first-child { display: none; }
 
   .danone .subnav a {
     display: block;
     color: #00205b;
-    padding: .6rem;
+    padding: .4rem 0;
+    font-size: .8rem;
+    font-weight: 400;
+    text-decoration: none;
     line-height: 1.3;
   }
   .danone .subnav a:hover { text-decoration: underline; }
