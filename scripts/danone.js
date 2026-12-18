@@ -4,11 +4,11 @@ function navigation() {
   nav.querySelector('.button--search')?.setAttribute('aria-label', 'Search');
   const bar = nav.querySelector('.cmp-navigation__bottombar');
   nav.querySelectorAll('.cmp_navigation > ul > li > ul').forEach((group) => {
-    const heading = group.querySelector(':scope > li:first-child > a');
-    const duplicate = group.querySelector(':scope > li:nth-child(2) > a');
-    if (heading && duplicate && heading.getAttribute('href') === duplicate.getAttribute('href')) {
-      duplicate.remove();
-    }
+    group.querySelectorAll('li > ul').forEach((list) => {
+      const parent = list.parentElement.querySelector(':scope > a');
+      const first = list.firstElementChild?.querySelector('a');
+      if (parent?.href && first?.href === parent.href) first.parentElement.remove();
+    });
     group.className = 'subnav';
     group.querySelectorAll('[class]').forEach((el) => el.removeAttribute('class'));
   });
