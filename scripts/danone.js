@@ -3,11 +3,6 @@ function navigation() {
   if (!nav) return;
   nav.querySelector('.button--search')?.setAttribute('aria-label', 'Search');
   const bar = nav.querySelector('.cmp-navigation__bottombar');
-  const positionMenu = () => {
-    nav.style.setProperty('--danone-menu-bottom', `${Math.round(nav.getBoundingClientRect().bottom)}px`);
-  };
-  positionMenu();
-  window.addEventListener('resize', positionMenu);
   nav.querySelectorAll('.cmp_navigation > ul > li > ul').forEach((group) => {
     const heading = group.querySelector(':scope > li:first-child > a');
     const duplicate = group.querySelector(':scope > li:nth-child(2) > a');

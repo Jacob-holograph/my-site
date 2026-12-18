@@ -52,8 +52,8 @@
 
   .danone .subnav {
     display: none;
-    position: fixed;
-    top: var(--danone-menu-bottom, 5.5rem);
+    position: absolute;
+    top: 100%;
     left: 0;
     width: 100vw;
     min-height: 15rem;
