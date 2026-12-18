@@ -1,6 +1,7 @@
 /* stylelint-disable selector-class-pattern -- Preserve the source AEM component selectors. */
 .danone [hidden] { display: none !important; }
 .danone main { display: flow-root; }
+.danone .page-content.container:has(.breadcrumb) { padding-top: 0; }
 .danone .menu-toggle { display: none; }
 .danone .campaign { text-align: center; padding: 6rem 1rem; }
 .danone .cmp-product-header__image img { cursor: zoom-in; }
